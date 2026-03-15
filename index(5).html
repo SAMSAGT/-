@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ky" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Унутулбагандар — Кыргызстандын Эс Тутуму</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     DESIGN TOKENS
+  ============================================================ */
+  :root {
+    --bg-deep:        #0d0d0d;
+    --bg-surface:     #111111;
+    --bg-card:        #161410;
+    --text-primary:   #e8dcc8;
+    --text-secondary: #a89880;
+    --text-faded:     rgba(232,220,200,0.35);
+    --crimson:        #8b1a1a;
+    --crimson-bright: #b02020;
+    --crimson-glow:   rgba(139,26,26,0.25);
+    --gold:           #c9973a;
+    --gold-bright:    #e0ab48;
+    --gold-glow:      rgba(201,151,58,0.2);
+    --teal:           #1a4a4a;
+    --teal-bright:    #245f5f;
+    --divider:        rgba(201,151,58,0.25);
+    --divider-red:    rgba(139,26,26,0.4);
+    --font-display:   'Playfair Display', Georgia, serif;
+    --font-body:      'Noto Serif', Georgia, serif;
+    --radius:         2px;
+    --transition:     0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* ============================================================
+     RESET & BASE
+  ============================================================ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.85;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: var(--crimson);
+    color: var(--text-primary);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold-bright); }
+
+  /* ============================================================
+     TYPOGRAPHY
+  ============================================================ */
+  h1, h2, h3 { font-family: var(--font-display); }
+
+  h1 {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  h3 {
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    font-weight: 700;
+  }
+
+  p { font-size: clamp(0.95rem, 1.5vw, 1.1rem); }
+
+  /* ============================================================
+     NAVIGATION
+  ============================================================ */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(13,13,13,0.98) 0%, transparent 100%);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition), background var(--transition);
+  }
+
+  nav.scrolled {
+    background: rgba(13,13,13,0.97);
+    border-bottom-color: var(--divider);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-brand {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color var(--transition);
+    padding: 0.25rem 0;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width var(--transition);
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--gold);
+  }
+
+  .nav-links a:hover::after, .nav-links a.active::after {
+    width: 100%;
+  }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    transition: var(--transition);
+  }
+
+  @media (max-width: 768px) {
+    .nav-toggle { display: flex; }
+    .nav-links {
+      position: fixed;
+      top: 0; right: -100%;
+      bottom: 0;
+      width: min(300px, 80vw);
+      background: rgba(13,13,13,0.99);
+      border-left: 1px solid var(--divider);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      transition: right var(--transition);
+      backdrop-filter: blur(20px);
+    }
+    .nav-links.open { right: 0; }
+    .nav-links a { font-size: 1rem; letter-spacing: 0.2em; }
+  }
+
+  /* ============================================================
+     HERO SECTION
+  ============================================================ */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(6rem, 12vh, 10rem) clamp(1.5rem, 8vw, 8rem) clamp(4rem, 8vh, 6rem);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(139,26,26,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(26,74,74,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 100% 100% at 50% 0%, rgba(0,0,0,0.8) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeInUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+  }
+
+  .hero-title .word {
+    display: block;
+    overflow: hidden;
+  }
+
+  .hero-title .char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  .hero-divider {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 2.5rem 0;
+    animation: expandWidth 1.2s 1.8s forwards;
+    max-width: 600px;
+  }
+
+  .hero-subtitle {
+    max-width: 680px;
+    color: var(--text-secondary);
+    font-style: italic;
+    font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+    line-height: 1.9;
+    opacity: 0;
+    animation: fadeInUp 0.8s 2s forwards;
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeInUp 0.8s 2.5s forwards;
+  }
+
+  .hero-scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .scroll-chevron {
+    width: 20px;
+    height: 20px;
+    border-right: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    transform: rotate(45deg);
+    animation: chevronBounce 1.5s ease-in-out infinite;
+  }
+
+  /* ============================================================
+     SECTION COMMONS
+  ============================================================ */
+  section {
+    padding: clamp(5rem, 10vh, 8rem) clamp(1.5rem, 8vw, 8rem);
+  }
+
+  .section-header {
+    margin-bottom: clamp(3rem, 6vh, 5rem);
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--divider);
+    margin-top: 1.5rem;
+    width: 100%;
+  }
+
+  /* ============================================================
+     CONTEXT SECTION
+  ============================================================ */
+  #context {
+    background: linear-gradient(to bottom, transparent, rgba(139,26,26,0.04), transparent);
+    border-top: 1px solid var(--divider-red);
+    border-bottom: 1px solid var(--divider-red);
+  }
+
+  .context-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .context-text {
+    color: var(--text-secondary);
+    font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+    line-height: 2;
+  }
+
+  .context-text p + p { margin-top: 1.5rem; }
+
+  .stat-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-block {
+    padding: 1.8rem 2rem;
+    border: 1px solid var(--divider-red);
+    border-left: 3px solid var(--crimson);
+    background: rgba(139,26,26,0.04);
+    position: relative;
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .stat-block:hover {
+    background: rgba(139,26,26,0.08);
+    border-color: rgba(139,26,26,0.6);
+  }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--crimson-bright);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    display: block;
+  }
+
+  .stat-block.gold-stat { border-left-color: var(--gold); background: rgba(201,151,58,0.04); border-color: var(--divider); }
+  .stat-block.gold-stat:hover { background: rgba(201,151,58,0.08); }
+  .stat-block.gold-stat .stat-number { color: var(--gold-bright); }
+
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .context-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============================================================
+     PERSON CARDS (shared: repressed & heroes)
+  ============================================================ */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 2rem;
+  }
+
+  .person-card {
+    background: var(--bg-card);
+    border: 1px solid var(--divider);
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  }
+
+  .person-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .person-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  .person-card.repressed:hover {
+    border-color: rgba(139,26,26,0.6);
+    box-shadow: 0 20px 60px rgba(139,26,26,0.15);
+  }
+
+  .person-card.hero:hover {
+    border-color: rgba(201,151,58,0.5);
+    box-shadow: 0 20px 60px rgba(201,151,58,0.12);
+  }
+
+  /* Portrait silhouette */
+  .portrait-frame {
+    background: #1a1410;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .portrait-frame.crimson-frame { background: linear-gradient(to bottom, #1a1010, #2a1515); }
+  .portrait-frame.gold-frame { background: linear-gradient(to bottom, #1a1505, #252010); }
+
+  .portrait-svg { width: 70px; opacity: 0.6; transition: opacity var(--transition), filter var(--transition); }
+  .person-card:hover .portrait-svg { opacity: 0.85; filter: drop-shadow(0 0 8px currentColor); }
+
+  .card-content {
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .card-name {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .card-years {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-role {
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0;
+    border-top: 1px solid var(--divider);
+    border-bottom: 1px solid var(--divider);
+    margin: 0.25rem 0;
+  }
+
+  .repressed .card-role { color: var(--crimson-bright); }
+
+  .card-bio {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    flex: 1;
+  }
+
+  .card-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--divider);
+  }
+
+  .card-meta.danger { color: var(--crimson); }
+  .card-meta.award { color: var(--gold); }
+
+  /* ============================================================
+     REPRESSED SECTION
+  ============================================================ */
+  #repressed {
+    background: linear-gradient(to bottom, transparent, rgba(139,26,26,0.03), transparent);
+  }
+
+  #repressed .section-label { color: var(--crimson); }
+
+  /* ============================================================
+     TIMELINE
+  ============================================================ */
+  #timeline {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--divider);
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .timeline-container {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    padding-left: 60px;
+  }
+
+  .timeline-line {
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--divider) 10%, var(--divider) 90%, transparent);
+  }
+
+  .timeline-node {
+    position: relative;
+    margin-bottom: 2rem;
+    cursor: pointer;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -48px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--divider);
+    background: var(--bg-surface);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .timeline-node:hover .timeline-dot,
+  .timeline-node.open .timeline-dot {
+    transform: scale(1.4);
+  }
+
+  .timeline-node.danger .timeline-dot {
+    border-color: var(--crimson);
+    background: var(--crimson);
+    animation: pulseDanger 2s ease-in-out infinite;
+  }
+
+  .timeline-node.neutral .timeline-dot {
+    border-color: var(--gold);
+    background: var(--gold);
+    animation: pulseGold 2.5s ease-in-out infinite;
+  }
+
+  .timeline-node.war .timeline-dot {
+    border-color: var(--gold-bright);
+    background: var(--gold-bright);
+    animation: pulseGold 2s ease-in-out infinite;
+  }
+
+  .timeline-year {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    display: inline-block;
+    margin-right: 1rem;
+    transition: color var(--transition);
+  }
+
+  .timeline-node.danger .timeline-year { color: var(--crimson-bright); }
+  .timeline-node.war .timeline-year { color: var(--gold-bright); }
+  .timeline-node:hover .timeline-year { color: var(--text-primary); }
+
+  .timeline-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    display: inline;
+  }
+
+  .timeline-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s;
+    opacity: 0;
+  }
+
+  .timeline-node.open .timeline-detail {
+    max-height: 200px;
+    opacity: 1;
+  }
+
+  .timeline-detail-inner {
+    padding: 1rem 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    border-left: 2px solid var(--divider);
+    padding-left: 1rem;
+    margin-left: 0.5rem;
+  }
+
+  .timeline-node.danger .timeline-detail-inner { border-left-color: var(--crimson); }
+  .timeline-node.war .timeline-detail-inner { border-left-color: var(--gold); }
+
+  /* ============================================================
+     HEROES SECTION
+  ============================================================ */
+  #heroes {
+    background: linear-gradient(to bottom, transparent, rgba(201,151,58,0.04), transparent);
+  }
+
+  #heroes .section-label { color: var(--gold); }
+  #heroes .section-title { color: var(--gold); }
+
+  /* ============================================================
+     MEMORIAL WALL
+  ============================================================ */
+  #memorial {
+    background: #080808;
+    border-top: 1px solid var(--divider-red);
+    border-bottom: 1px solid var(--divider-red);
+    overflow: hidden;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .memorial-header {
+    text-align: center;
+    padding: 4rem clamp(1.5rem, 8vw, 8rem) 2rem;
+  }
+
+  .memorial-header h2 {
+    color: var(--text-faded);
+    font-style: italic;
+  }
+
+  .memorial-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(232,220,200,0.2);
+    margin-top: 0.75rem;
+    display: block;
+  }
+
+  .memorial-scroll-track {
+    overflow: hidden;
+    padding: 2rem 0;
+    position: relative;
+  }
+
+  .memorial-scroll-track::before,
+  .memorial-scroll-track::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 15%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .memorial-scroll-track::before {
+    left: 0;
+    background: linear-gradient(to right, #080808, transparent);
+  }
+
+  .memorial-scroll-track::after {
+    right: 0;
+    background: linear-gradient(to left, #080808, transparent);
+  }
+
+  .memorial-names-row {
+    display: flex;
+    gap: 4rem;
+    white-space: nowrap;
+    animation: scrollNames 40s linear infinite;
+    will-change: transform;
+  }
+
+  .memorial-names-row.row2 {
+    animation-duration: 55s;
+    animation-direction: reverse;
+    margin-top: 1.5rem;
+  }
+
+  .memorial-name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+    color: rgba(232,220,200,0.2);
+    letter-spacing: 0.08em;
+    transition: color var(--transition);
+    flex-shrink: 0;
+  }
+
+  .memorial-name:hover { color: rgba(232,220,200,0.6); cursor: default; }
+
+  .memorial-separator {
+    color: var(--crimson);
+    opacity: 0.4;
+    margin: 0 0.5rem;
+  }
+
+  .memorial-closing {
+    padding: 2rem clamp(1.5rem, 8vw, 8rem) 4rem;
+    text-align: center;
+    font-style: italic;
+    color: rgba(232,220,200,0.3);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+  }
+
+  /* ============================================================
+     FOOTER
+  ============================================================ */
+  footer {
+    padding: clamp(4rem, 8vh, 6rem) clamp(1.5rem, 8vw, 8rem);
+    border-top: 1px solid var(--divider);
+    text-align: center;
+    background: linear-gradient(to bottom, transparent, rgba(201,151,58,0.03));
+  }
+
+  .footer-dedication {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 3rem;
+  }
+
+  .footer-dedication em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .footer-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--divider);
+    margin: 2rem auto;
+  }
+
+  .footer-sources {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--text-faded);
+    line-height: 2;
+  }
+
+  .footer-sources span {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .footer-bottom {
+    margin-top: 2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(232,220,200,0.15);
+  }
+
+  /* ============================================================
+     KEYFRAME ANIMATIONS
+  ============================================================ */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes expandWidth {
+    from { width: 0; }
+    to   { width: min(600px, 80vw); }
+  }
+
+  @keyframes chevronBounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.7; }
+    50%       { transform: rotate(45deg) translateY(6px); opacity: 1; }
+  }
+
+  @keyframes pulseDanger {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(139,26,26,0); }
+    50%       { box-shadow: 0 0 0 8px rgba(139,26,26,0); }
+  }
+
+  @keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,151,58,0.3); }
+    50%       { box-shadow: 0 0 0 8px rgba(201,151,58,0); }
+  }
+
+  @keyframes scrollNames {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @keyframes charReveal {
+    from { opacity: 0; transform: translateY(100%); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============================================================
+     REDUCED MOTION
+  ============================================================ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .person-card { opacity: 1; transform: none; }
+    .hero-title .char { opacity: 1; transform: none; }
+    .hero-eyebrow, .hero-subtitle, .hero-scroll-hint { opacity: 1; }
+    .hero-divider { width: min(600px, 80vw); }
+  }
+
+  /* ============================================================
+     PRINT STYLES
+  ============================================================ */
+  @media print {
+    nav, .hero-scroll-hint, .memorial-scroll-track { display: none; }
+    body { background: white; color: black; }
+    section { padding: 2rem 1rem; }
+    .person-card { opacity: 1; transform: none; break-inside: avoid; }
+  }
+
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
+  @media (max-width: 640px) {
+    .person-card { grid-template-columns: 80px 1fr; }
+    section { padding: 4rem 1.25rem; }
+  }
+
+  /* Focus visible */
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    background: var(--gold);
+    color: var(--bg-deep);
+    padding: 0.5rem 1rem;
+    z-index: 9999;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+
+  .skip-link:focus { top: 1rem; }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Негизги мазмунга өтүү</a>
+
+<!-- NAVIGATION -->
+<nav id="nav" role="navigation" aria-label="Башкы навигация">
+  <a href="#hero" class="nav-brand" aria-label="Башкы бетке кайтуу">Унутулбагандар</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Менюну ачуу/жабуу" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks" role="list">
+    <li><a href="#context" tabindex="0">Тарых</a></li>
+    <li><a href="#repressed" tabindex="0">Репрессия</a></li>
+    <li><a href="#timeline" tabindex="0">Хронология</a></li>
+    <li><a href="#heroes" tabindex="0">Баатырлар</a></li>
+    <li><a href="#memorial" tabindex="0">Эс тутум</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header id="hero" role="banner">
+  <p class="hero-eyebrow" aria-hidden="true">Кыргызстан · 1937–1945</p>
+  <h1 class="hero-title" aria-label="Унутулбагандар">
+    <span class="word" id="titleWord"></span>
+  </h1>
+  <div class="hero-divider" aria-hidden="true"></div>
+  <p class="hero-subtitle">
+    1937–1938-жылдардагы репрессияларда курман болгондор<br>жана Улуу Ата Мекендик согуштун баатырлары
+  </p>
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span>Ылдый жылдыруу</span>
+    <div class="scroll-chevron"></div>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+  <!-- HISTORICAL CONTEXT -->
+  <section id="context" aria-labelledby="context-title">
+    <div class="section-header">
+      <span class="section-label">Тарыхый контекст</span>
+      <h2 id="context-title" class="section-title">Тарых жана Трагедия</h2>
+    </div>
+    <div class="context-grid">
+      <div class="context-text">
+        <p>
+          1937–1938-жылдары Советтик Кыргызстанга «Улуу Террор» аттуу кандуу бороон кирди. Сталиндин режими НКВД аркылуу жазуучуларды, акындарды, окумуштууларды, мугалимдерди жана коомдук ишмерлерди «буржуазиялык улутчул» же «эл душмандары» деген жасалма айыптоолор менен камакка алды.
+        </p>
+        <p>
+          Чоң-Таш — Бишкектен 14 чакырым жердеги орман — Кыргызстандын «Бутовосуна» айланды. Миңдеген интеллигенция өкүлдөрү атып өлтүрүлүп, ошол жерге жашырылды. Кыргыз маданиятынын бүтүндөй бир муун лидерлери жок кылынды.
+        </p>
+        <p>
+          Болгону бир нече жылдан кийин, 1941-жылы Улуу Ата Мекендик согуш башталганда, Кыргызстандан 360 000ден ашык аскер майданга аттанды. Алардын ичинен 137 жоокер Советтик Союздун Баатыры наамын алды — бул баатырлык жана курмандыктын эстелиги бүгүн да жашап жатат.
+        </p>
+      </div>
+      <div class="stat-blocks" role="list" aria-label="Тарыхый статистика">
+        <div class="stat-block" role="listitem">
+          <span class="stat-number">~40 000</span>
+          <span class="stat-label">Репрессияланган адамдар</span>
+        </div>
+        <div class="stat-block" role="listitem">
+          <span class="stat-number">~6 000+</span>
+          <span class="stat-label">Атылып өлтүрүлгөндөр</span>
+        </div>
+        <div class="stat-block gold-stat" role="listitem">
+          <span class="stat-number">137</span>
+          <span class="stat-label">Советтик Союздун Баатырлары</span>
+        </div>
+        <div class="stat-block gold-stat" role="listitem">
+          <span class="stat-number">360 000+</span>
+          <span class="stat-label">Майданга аттанган жоокерлер</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPRESSED INTELLECTUALS -->
+  <section id="repressed" aria-labelledby="repressed-title">
+    <div class="section-header">
+      <span class="section-label">1937–1938</span>
+      <h2 id="repressed-title" class="section-title">Репрессияланган Зыялылар</h2>
+    </div>
+    <div class="cards-grid" id="repressedGrid" role="list" aria-label="Репрессияланган зыялылардын тизмеси">
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" aria-labelledby="timeline-title">
+    <div class="section-header">
+      <span class="section-label">1917 — 1945</span>
+      <h2 id="timeline-title" class="section-title">Хронология</h2>
+    </div>
+    <div class="timeline-container" role="list" aria-label="Тарыхый хронология">
+      <div class="timeline-line" aria-hidden="true"></div>
+      <div id="timelineContainer"></div>
+    </div>
+  </section>
+
+  <!-- WWII HEROES -->
+  <section id="heroes" aria-labelledby="heroes-title">
+    <div class="section-header">
+      <span class="section-label">1941–1945</span>
+      <h2 id="heroes-title" class="section-title">Улуу Согуштун Баатырлары</h2>
+    </div>
+    <div class="cards-grid" id="heroesGrid" role="list" aria-label="Согуш баатырларынын тизмеси">
+    </div>
+  </section>
+
+  <!-- MEMORIAL WALL -->
+  <section id="memorial" aria-labelledby="memorial-title">
+    <div class="memorial-header">
+      <h2 id="memorial-title">Эс Тутум</h2>
+      <span class="memorial-subtitle">Алардын аттары — мындан нары да жашайт</span>
+    </div>
+    <div class="memorial-scroll-track" aria-hidden="true">
+      <div class="memorial-names-row" id="memorialRow1"></div>
+      <div class="memorial-names-row row2" id="memorialRow2"></div>
+    </div>
+    <p class="memorial-closing" aria-label="Алар унутулган жок — алар биздин жүрөктөрдө">
+      — Алар унутулган жок. Алар биздин жүрөктөрдө. —
+    </p>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-dedication">
+    «Алар унутулган жок.<br>
+    <em>Алар биздин жүрөктөрдө.</em>»
+  </div>
+  <div class="footer-divider" aria-hidden="true"></div>
+  <div class="footer-sources">
+    <span>Маалымат булактары:</span>
+    <span>Кыргыз Республикасынын Мамлекеттик Архиви</span>
+    <span>«Мемориал» коому · Бишкек</span>
+    <span>Кыргыз Улуттук Энциклопедиясы</span>
+    <span>Чоң-Таш Мемориалдык Комплекси</span>
+  </div>
+  <div class="footer-bottom">Унутулбагандар · Кыргызстан эси тутуму</div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  const SITE_DATA = {
+    repressed: [
+      {
+        id: 1,
+        name: "Касым Тыныстанов",
+        years: "1901 — 1938",
+        role: "Тилчи, акын, алфавит реформатору",
+        bio: "Кыргыз тилинин атасы катары таанылган Касым Тыныстанов кыргыз жазуу тилинин негизин калады. Ал биринчи кыргыз грамматикасын түзүп, кириллица алфавитин кыргыз тилине ыңгайлаштырды. Анын акындык чыгармалары эл арасында зор урмат менен кабыл алынды.",
+        arrested: "1937-жылы камакка алынды",
+        executed: "1938-жыл, 6-ноябрь атылды",
+        charge: "«Буржуазиялык улутчул» деп айыпталды"
+      },
+      {
+        id: 2,
+        name: "Жусуп Абдрахманов",
+        years: "1901 — 1938",
+        role: "Биринчи советтик Кыргыз башчысы",
+        bio: "Советтик Кыргызстандын биринчи жетекчиси болгон Жусуп Абдрахманов республиканын өнүгүшүнө зор салым кошту. Ал Москвада кыргыз элинин укуктарын коргоп, билим берүү системасын куруунун негизин салды. Эл аралык деңгээлде кыргыздарды таанытуу үчүн эрдик менен күрөшкөн.",
+        arrested: "1937-жылы НКВД тарабынан кармалды",
+        executed: "1938-жылы атылды",
+        charge: "«Эл душманы» деп жалган айыпталды"
+      },
+      {
+        id: 3,
+        name: "Ишенаалы Арабаев",
+        years: "1882 — 1933",
+        role: "Агартуучу, педагог, жазуучу",
+        bio: "Ишенаалы Арабаев кыргыз элинин агартуу ишине өзүнүн бүтүн өмүрүн арнады. Ал биринчи кыргыз мектептеринин бирин ачып, жалпы элди сабаттуу кылуу үчүн китептер жазды. Анын педагогикалык ишмердиги кыргыз билим берүүсүнүн тарыхында алтын бет болуп калды.",
+        arrested: "1933-жылы репрессияланды",
+        executed: "Камакта өлдү, 1933",
+        charge: "«Контрреволюционер» деп айыпталды"
+      },
+      {
+        id: 4,
+        name: "Белек Солтоноев",
+        years: "1878 — 1938",
+        role: "Тарыхчы жана публицист",
+        bio: "Белек Солтоноев кыргыз тарыхын жазуу жана сактоо ишинде баалуу эмгек сиңирди. Анын «Кызыл Кыргыз тарыхы» аттуу эмгеги кыргыздардын этникалык тарыхынын баа жеткис булагы болуп эсептелет. Ал эл оозеки адабиятын чогултуп, кагаз бетине түшүрдү.",
+        arrested: "1937-жылы камакка алынды",
+        executed: "1938-жылы атылды",
+        charge: "«Буржуазиялык улутчул» деп жалган айыпталды"
+      },
+      {
+        id: 5,
+        name: "Абдыкерим Сыдыков",
+        years: "1889 — 1938",
+        role: "Мамлекеттик жана коомдук ишмер",
+        bio: "Абдыкерим Сыдыков кыргыз элинин улуттук боштондук кыймылында активдүү роль ойноду. Ал 1916-жылкы улуттук-боштондук кыймылга катышып, андан кийин советтик мезгилде кыргыздардын укуктары үчүн күрөшкөн. Анын мамлекеттик ишмердиги Кыргыз автономиясынын негизин калоого жардам берди.",
+        arrested: "1937-жылы кармалды",
+        executed: "1938-жылы атылды",
+        charge: "«Эл душманы» деп жалган айыпталды"
+      },
+      {
+        id: 6,
+        name: "Осмонаалы Сыдыков",
+        years: "1875 — 1940",
+        role: "Тарыхчы, жазуучу",
+        bio: "Осмонаалы Сыдыков кыргыз жазма маданиятынын алгачкы өкүлдөрүнүн бири. Ал кыргыз тилинде тарыхий жана адабий чыгармалар жазып, элдин маданий мурасын сактоо ишине зор салым кошту. Анын эмгектери кыргыз адабиятынын биринчи мезгилинин баалуу үлгүлөрү болуп саналат.",
+        arrested: "1930-жылдардын аягында репрессияланды",
+        executed: "1940-жылы камакта каза болду",
+        charge: "«Контрреволюционер» деп айыпталды"
+      },
+      {
+        id: 7,
+        name: "Токубай Жороев",
+        years: "1900 — 1938",
+        role: "Акын жана котормочу",
+        bio: "Токубай Жороев кыргыз поэзиясынын жана котормо адабиятынын чечкиндүү өкүлдөрүнөн болгон. Ал орус адабиятынын классикалык чыгармаларын кыргыз тилине которуп, элге жеткирди. Анын өз ырлары кыргыздын табигатын жана элдик турмушун терең сүрөттөгөн.",
+        arrested: "1937-жылы камакка алынды",
+        executed: "1938-жылы атылды",
+        charge: "«Буржуазиялык улутчул» деп айыпталды"
+      },
+      {
+        id: 8,
+        name: "Молдо Кылыч",
+        years: "1866 — 1917",
+        role: "Акын-манасчы",
+        bio: "Молдо Кылыч акын жана манасчы катары Кыргызстандын маданий тарыхында аты калган. Анын чыгармалары кыргыздардын руханий жана этикалык дүйнөсүн чагылдырган. Советтик мезгилдин репрессиялары учурунда анын чыгармалары «буржуазиялык» деп таанылып, жок кылынышка дуушар болду.",
+        arrested: "Чыгармалары 1937-жылы тыюу салынды",
+        executed: "1917-жылы дүйнөдөн кайтты",
+        charge: "Чыгармалары символдук түрдө репрессияланды"
+      },
+      {
+        id: 9,
+        name: "Сейткали Каралаев",
+        years: "1897 — 1938",
+        role: "Коомдук ишмер",
+        bio: "Сейткали Каралаев советтик мезгилдин алгачкы жылдарында кыргыз коомунун кайра курулушунда активдүү роль ойноду. Ал элдин агартуу жана маданий өнүгүүсү үчүн чарчабай эмгек кылды. Анын уюштуруучулук жана коомдук иштери Кыргызстандын жаш советтик мекеме структурасын калыптандырууга жардам берди.",
+        arrested: "1937-жылы камакка алынды",
+        executed: "1938-жылы атылды",
+        charge: "«Эл душманы» деп жалган айыпталды"
+      },
+      {
+        id: 10,
+        name: "Мухамеджан Тынышпаев",
+        years: "1879 — 1938",
+        role: "Тарыхчы, инженер, коомдук ишмер",
+        bio: "Мухамеджан Тынышпаев Орто Азиянын биринчи кыргыз темир жол инженери болгон. Ал тарыхый изилдөөлөр менен коомдук ишмердикти айкалыштырып, Казак жана Кыргыз элдеринин тарыхы боюнча баалуу эмгектерди жазды. Анын таланты жана билими коомго пайдалуу болуш ордуна аны өлүмгө алып барды.",
+        arrested: "1937-жылы НКВД тарабынан кармалды",
+        executed: "1938-жылы атылды",
+        charge: "«Пантюркист» деп жалган айыпталды"
+      }
+    ],
+
+    heroes: [
+      {
+        id: 1,
+        name: "Дүйшөнкул Шопоков",
+        years: "1915 — 1941",
+        feat: "Москва жанындагы салгылашууда Дүйшөнкул Шопоков жоокердик эрдиктин эң жогорку үлгүсүн көрсөттү. Ал душмандын атып жаткан тосмо пункттун амбразурасына өзүнүн денесин жаап, кошунунун алдынкы жылуусуна жол ачты. Анын өжөрлүгү жана курмандыгы кыргыз элинин согуштагы баатырлыгынын белгисине айланды.",
+        award: "Советтик Союздун Баатыры (өлгөндөн кийин берилди, 1942)",
+        battle: "Москва жанындагы коргоо согушу, 1941"
+      },
+      {
+        id: 2,
+        name: "Чолпонбай Тулебердиев",
+        years: "1922 — 1942",
+        feat: "Чолпонбай Тулебердиев Дон дарыясынын жанындагы согушта өчпөс эрдик көрсөттү. 1942-жылы ал душмандын дзотунун амбразурасына жан аябай умтулуп, өзүнүн өмүрүн курмандыкка чала бөлүмдөштөрүнүн жолун ачты. Ал жашы жыйырма да болбой жигердүүлүктүн эталонуна айланды.",
+        award: "Советтик Союздун Баатыры (өлгөндөн кийин берилди, 1942)",
+        battle: "Дон дарыясынын жанындагы салгылашуу, 1942"
+      },
+      {
+        id: 3,
+        name: "Асан Джакшылыков",
+        years: "1919 — 1978",
+        feat: "Асан Джакшылыков согуш учурунда аба аскеринде кызмат өтөп, душмандын уча кемелерин жок кылуу ишинде өзгөчө жетишкендиктерге жетишти. Ал бир нече аба согушунда ийгиликтүү катышып, атаандашынан артык учуу чеберчилигин демонстрациялады. Анын эрдиктери аба флотунун легенда жоокерлеринин бирине айланды.",
+        award: "Советтик Союздун Баатыры, Кызыл Жылдыз ордени",
+        battle: "Аба согуштары, 1941–1945"
+      },
+      {
+        id: 4,
+        name: "Абдулла Джакшылыков",
+        years: "1921 — 1997",
+        feat: "Абдулла Джакшылыков аба аскеринин офицери катары Улуу Ата Мекендик согуш учурунда өзүнүн батылдыгын ырасталды. Ал дагы бир кыргызстандык уча кеме учкучу катары майдандын кооптуу операцияларына катышып, ийгиликтүү аткарды. Согуштан кийин ал элине кайтып, Кыргызстандын аскердик-маданий жашоосуна салым кошту.",
+        award: "Советтик Союздун Баатыры",
+        battle: "Аба согуштары, батыш майданы"
+      },
+      {
+        id: 5,
+        name: "Сыдык Карамолдоев",
+        years: "1920 — 1944",
+        feat: "Сыдык Карамолдоев жер бетиндеги согуш операцияларында баатырдык менен салгылашты. Ал душмандын бекем жайлаган маанилүү позицияларын алуу операциясында мисалсыз жоокердик чечкиндүүлүктү сыпаттады. Анын эрдиги белгилүү салгылашуулардын биринде бекем чепти алуу менен аяктады.",
+        award: "Советтик Союздун Баатыры (өлгөндөн кийин)",
+        battle: "Жер бетиндеги салгылашуулар, 1943–1944"
+      },
+      {
+        id: 6,
+        name: "Дженишбек Токоналиев",
+        years: "1914 — 1991",
+        feat: "Дженишбек Токоналиев согуш мезгилинде аскер командири катары чечкиндүү позицияларды жетектеди. Анын лидерлик касиети жана стратегиялык ой жүгүртүүсү душмандын күчтүү позицияларын бузуп алуу операцияларында өзгөчө маанисин ырасталды. Согуштан кийин ул элине кызмат кылды.",
+        award: "Советтик Союздун Баатыры, бир нече орден",
+        battle: "Батыш майданы, 1942–1945"
+      },
+      {
+        id: 7,
+        name: "Суйменкул Чокморов",
+        years: "1939 — 1992",
+        feat: "Суйменкул Чокморов кийинчерээк Кыргызстандын улуттук баатырларын жана согуш ардагерлерин экранда жашаткан атактуу актер болду. Согушта жан берген атасынын мурасын жашоо ишинде улантып, кыргыз маданиятынын сыймыгына айланды. Анын образдары кыргыз элинин рухий күчүн жана эрдигин сүрөттөдү.",
+        award: "Кыргыз ССРинин Эл Артисти, мамлекеттик сыйлыктар",
+        battle: "Маданий кызмат жана мираска сый"
+      },
+      {
+        id: 8,
+        name: "Курманаалы Кулов",
+        years: "1916 — 1944",
+        feat: "Курманаалы Кулов Улуу Ата Мекендик согуш учурунда офицер катары эрдиктин жогорку стандарттарын орнотту. Ал бир нече кооптуу операцияда катышып, душмандын укмуштуудай күчтүү позицияларын жарып өтүшкө жардам берди. Анын жоокердик эрдиги кыргыз аскер тарыхында алтын бет бойдон эсепте калат.",
+        award: "Советтик Союздун Баатыры (өлгөндөн кийин берилди)",
+        battle: "Позициялык урушлар, 1943–1944"
+      }
+    ],
+
+    timeline: [
+      { id: 't1', year: 1916, label: "Улуттук-боштондук көтөрүлүш", type: "neutral", detail: "Падышалык Россиянын аскер жыйноосуна каршы кыргыздар улуттук боштондук үчүн көтөрүлдү. Ондогон миң кыргыз өлдү же Кытайга качты." },
+      { id: 't2', year: 1924, label: "Кара-Кыргыз автономиялык облусу түзүлдү", type: "neutral", detail: "РСФСР курамында Кара-Кыргыз автономиялык облусу расмий түрдө жарыяланды. Кыргыз элинин улуттук аймагы биринчи жолу аныкталды." },
+      { id: 't3', year: 1926, label: "Кыргыз АССР жарыяланды", type: "neutral", detail: "Автономиялык облус Кыргыз Автономиялык Советтик Социалисттик Республикасына айландырылды. Жусуп Абдрахманов биринчи башчы болду." },
+      { id: 't4', year: 1929, label: "Жамаатташтыруу башталды", type: "danger", detail: "Советтик жамаатташтыруу жана колхоздоштуруу политикасы Кыргызстанда репрессияларга жол ачты. Кыргыздардын дыйкандык өмүрү кыйрай баштады." },
+      { id: 't5', year: 1936, label: "Кыргыз ССР жарыяланды", type: "neutral", detail: "Кыргызстан толук кандуу Советтик Социалисттик Республика статусуна ие болду. Бирок бул жылы репрессиялар да күч алып жатты." },
+      { id: 't6', year: 1937, label: "Массалык кармоолор башталды", type: "danger", detail: "НКВД «Улуу Террор» операцияларын Кыргызстанда баштады. Жазуучулар, окумуштуулар, мугалимдер жана коомдук ишмерлер жалган айыптоолор менен камакка алынды." },
+      { id: 't7', year: 1938, label: "Аткаруулардын чоку — Чоң-Таш", type: "danger", detail: "Бишкектен 14 чакырымдагы Чоң-Таш токоюнда миңдеген кыргыз зыялылары жашырын атылды. Бул жер кыргыздардын эски жарасынын символу болуп калды." },
+      { id: 't8', year: 1941, label: "Улуу Ата Мекендик согуш башталды", type: "war", detail: "Нацисттик Германия Советтик Союзга кол салды. Кыргызстандан 360 000ден ашык жоокер майданга аттанды." },
+      { id: 't9', year: 1942, label: "Чолпонбай Тулебердиев эрдиги", type: "war", detail: "Жаш кыргыз жоокери Чолпонбай Тулебердиев душмандын амбразурасына умтулуп, эрдиктин өлбөс үлгүсүн калтырды." },
+      { id: 't10', year: 1945, label: "Жеңиш жана кайтуу", type: "war", detail: "Майдандан кайткан жоокерлердин ичинен 137си Советтик Союздун Баатыры наамын алды. Бирок 100 000ден ашыгы кайтпады." }
+    ],
+
+    memorialNames: [
+      "Касым Тыныстанов", "Жусуп Абдрахманов", "Белек Солтоноев",
+      "Абдыкерим Сыдыков", "Осмонаалы Сыдыков", "Ишенаалы Арабаев",
+      "Токубай Жороев", "Сейткали Каралаев", "Мухамеджан Тынышпаев",
+      "Молдо Кылыч", "Кусеин Карасаев", "Аалы Токомбаев",
+      "Жоомарт Бөкөнбаев", "Сыдыкбек Карачев", "Байымбет Абдыракманов",
+      "Нурмат Насиров", "Арстанбек Буйлаш уулу", "Молдобасан Мусулманкулов",
+      "Тоголок Молдо", "Эсенаалы Арабаев", "Калык Акиев",
+      "Мамбет Сарыков", "Ибрагим Карасаев", "Дыйкан Сыдыков",
+      "Шаабай Асанов", "Назаркул Исаков", "Мурат Эркебаев",
+      "Темирбек Жоробеков", "Алымбек Датка", "Нуске Алымкожо"
+    ]
+  };
+
+  function initHeroTitle() {
+    const word = document.getElementById('titleWord');
+    const text = 'УНУТУЛБАГАНДАР';
+    word.innerHTML = '';
+    [...text].forEach((char, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = char;
+      span.style.animation = `charReveal 0.5s ${0.6 + i * 0.07}s cubic-bezier(0.22,1,0.36,1) forwards`;
+      word.appendChild(span);
+    });
+  }
+
+  function getSilhouetteSVG(color) {
+    return `<svg class="portrait-svg" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg" style="color:${color}" aria-hidden="true">
+      <ellipse cx="40" cy="30" rx="16" ry="19" fill="currentColor" opacity="0.7"/>
+      <path d="M10,100 Q10,60 40,60 Q70,60 70,100Z" fill="currentColor" opacity="0.55"/>
+    </svg>`;
+  }
+
+  function renderRepressed() {
+    const grid = document.getElementById('repressedGrid');
+    grid.innerHTML = SITE_DATA.repressed.map((p, i) => `
+      <article class="person-card repressed"
+               role="listitem"
+               aria-label="${p.name}, ${p.years}"
+               tabindex="0"
+               style="transition-delay: ${i * 0.05}s">
+        <div class="portrait-frame crimson-frame" aria-hidden="true">
+          ${getSilhouetteSVG('#8b1a1a')}
+        </div>
+        <div class="card-content">
+          <h3 class="card-name">${p.name}</h3>
+          <span class="card-years">${p.years}</span>
+          <span class="card-role">${p.role}</span>
+          <p class="card-bio">${p.bio}</p>
+          <div class="card-meta danger">
+            <div>${p.arrested}</div>
+            <div>${p.executed}</div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderHeroes() {
+    const grid = document.getElementById('heroesGrid');
+    grid.innerHTML = SITE_DATA.heroes.map((h, i) => `
+      <article class="person-card hero"
+               role="listitem"
+               aria-label="${h.name}, ${h.years}"
+               tabindex="0"
+               style="transition-delay: ${i * 0.05}s">
+        <div class="portrait-frame gold-frame" aria-hidden="true">
+          ${getSilhouetteSVG('#c9973a')}
+        </div>
+        <div class="card-content">
+          <h3 class="card-name">${h.name}</h3>
+          <span class="card-years">${h.years}</span>
+          <span class="card-role">${h.battle}</span>
+          <p class="card-bio">${h.feat}</p>
+          <div class="card-meta award">${h.award}</div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderTimeline() {
+    const container = document.getElementById('timelineContainer');
+    container.innerHTML = SITE_DATA.timeline.map(node => `
+      <div class="timeline-node ${node.type}"
+           role="listitem"
+           tabindex="0"
+           aria-expanded="false"
+           id="node-${node.id}"
+           onclick="toggleTimelineNode('${node.id}')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){toggleTimelineNode('${node.id}');event.preventDefault()}"
+           aria-label="${node.year}: ${node.label}">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <span class="timeline-year">${node.year}</span>
+        <span class="timeline-label">${node.label}</span>
+        <div class="timeline-detail" id="detail-${node.id}" aria-hidden="true">
+          <div class="timeline-detail-inner">${node.detail}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  window.toggleTimelineNode = function(id) {
+    const node = document.getElementById('node-' + id);
+    const detail = document.getElementById('detail-' + id);
+    const isOpen = node.classList.contains('open');
+    document.querySelectorAll('.timeline-node.open').forEach(n => {
+      n.classList.remove('open');
+      n.setAttribute('aria-expanded', 'false');
+      n.querySelector('.timeline-detail').setAttribute('aria-hidden', 'true');
+    });
+    if (!isOpen) {
+      node.classList.add('open');
+      node.setAttribute('aria-expanded', 'true');
+      detail.setAttribute('aria-hidden', 'false');
+    }
+  };
+
+  function renderMemorialWall() {
+    const names = SITE_DATA.memorialNames;
+    const buildRow = () => {
+      return [...names, ...names].map(name =>
+        `<span class="memorial-name">${name}<span class="memorial-separator" aria-hidden="true">·</span></span>`
+      ).join('');
+    };
+    document.getElementById('memorialRow1').innerHTML = buildRow();
+    document.getElementById('memorialRow2').innerHTML = buildRow();
+  }
+
+  function initScrollAnimations() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      document.querySelectorAll('.person-card').forEach(el => el.classList.add('visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const card = entry.target;
+          const delay = parseFloat(card.style.transitionDelay) || 0;
+          setTimeout(() => card.classList.add('visible'), delay * 1000);
+          observer.unobserve(card);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.person-card').forEach(el => observer.observe(el));
+  }
+
+  function initNav() {
+    const nav = document.getElementById('nav');
+    const links = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const onScroll = () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      links.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href').replace('#', '') === current);
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  function init() {
+    initHeroTitle();
+    renderRepressed();
+    renderHeroes();
+    renderTimeline();
+    renderMemorialWall();
+    initScrollAnimations();
+    initNav();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+</body>
+</html>
